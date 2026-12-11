@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>min. — private messaging</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+  </head>
+  <dialog id="waitlist-dialog" data-js="waitlist-dialog">
+    <h1>Thanks for joining.</h1>
+    <p>
+      You’re on the list. We’ll write when early access opens —
+      one short note, no drip, no noise. Until then, your inbox stays quiet.
+    </p>
+    <img class="cabans-ride" src="images/cabans.png" alt="" width="140" height="175" aria-hidden="true">
+    <h2>— the min. team</h2>
+    <button class="btn btn-fill" id="waitlist-dialog-close" type="button">× Close</button>
+  </dialog>
+  <body>
+    <header class="header" data-js="menu">
+      <a class="logo" href="#top">min<span>.</span></a>
+      <nav class="nav">
+        <a href="#why">Product</a>
+        <a href="#protocol">Protocol</a>
+        <a href="#flow">Flow</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-fill" href="#waitlist">Join_waitlist</a>
+      <button class="menu-button" type="button">Menu</button>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div>
+          <h1>Keep it simple. Keep it min.</h1>
+          <p class="lead">
+            Your privacy — our priority. End-to-end encrypted messaging with P2P mode
+            and BLE-mesh when the cloud is optional.
+          </p>
+          <div class="actions">
+            <a class="btn btn-fill" href="#waitlist">Get early access</a>
+            <a class="btn" href="#protocol">Explore protocol</a>
+          </div>
+        </div>
+        <figure class="mesh">
+          <figcaption>viz://peer-mesh</figcaption>
+          <img
+            src="images/peer-mesh.svg"
+            width="520"
+            height="480"
+            alt="Схема peer-mesh: узлы сети соединены линиями, статус NODE_OK"
+          >
+        </figure>
+      </section>
+
+      <ul class="trust">
+        <li><b>e2e</b>=on <span>| packets sealed</span></li>
+        <li><b>p2p</b>=ready <span>| mesh optional</span></li>
+        <li><b>open</b>=src <span>| inspect all</span></li>
+      </ul>
+
+      <section class="section" id="why">
+        <h2>Why min exists</h2>
+        <p class="lead">
+          A private messenger that stays small on purpose — encrypted by default,
+          fast on real networks, open enough to audit.
+        </p>
+        <div class="features">
+          <article class="feature">
+            <h3>Private</h3>
+            <p>
+              E2E encryption, P2P mode and BLE-mesh so conversations stay between
+              people — not platforms.
+            </p>
+          </article>
+          <article class="feature">
+            <h3>Fast</h3>
+            <p>
+              Multiple high-end servers in the Netherlands when you need relay —
+              otherwise go peer-to-peer.
+            </p>
+          </article>
+          <article class="feature">
+            <h3>Open-source</h3>
+            <p>
+              All files are accessible through GitHub. Read the protocol. Fork the
+              client. Verify the claims.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="protocol" data-js="tabs">
+        <h2>What runs under the chat</h2>
+        <p class="lead">Tabs as terminal panes — pick a surface of the stack.</p>
+
+        <div class="tabs">
+          <button class="is-active" type="button">[ E2E ]</button>
+          <button type="button">[ P2P ]</button>
+          <button type="button">[ BLE ]</button>
+        </div>
+
+        <div class="panel is-active">
+          <div>
+            <h3>End-to-end sealed</h3>
+            <p>
+              Messages are encrypted on device before they leave. Keys stay with
+              the participants. Relays never see plaintext.
+            </p>
+          </div>
+          <pre><code>&gt; handshake.start()
+[ OK ] identity verified
+&gt; channel.open(e2e=true)
+[ OK ] cipher=x25519+aes
+&gt; send("hello")
+[ queued ] ciphertext only</code></pre>
+        </div>
+        <div class="panel" hidden>
+          <div>
+            <h3>Peer-to-peer path</h3>
+            <p>
+              When both peers are online, traffic can skip the relay.
+              Optional cloud only when the mesh needs a bridge.
+            </p>
+          </div>
+          <pre><code>&gt; peer.discover()
+[ OK ] 1 peer found
+&gt; route.set(mode=p2p)
+[ OK ] relay bypassed
+&gt; latency.ping()
+[ OK ] 18ms</code></pre>
+        </div>
+        <div class="panel" hidden>
+          <div>
+            <h3>BLE mesh nearby</h3>
+            <p>
+              Short-range links when the internet is gone. Invite a peer in the
+              same room without scraping a phonebook.
+            </p>
+          </div>
+          <pre><code>&gt; ble.scan()
+[ OK ] device:min-near
+&gt; invite.send(channel=ble)
+[ OK ] handshake local
+&gt; mesh.join()
+[ OK ] offline lane ready</code></pre>
+        </div>
+      </section>
+
+      <section class="section" id="flow" data-js="slider">
+        <h2>Command history</h2>
+        <p class="lead">How min feels day to day — short sessions, clear states, no noise.</p>
+
+        <div class="carousel">
+          <div class="carousel-controls">
+            <button class="btn prev" type="button">← Prev</button>
+            <p>01 / 03</p>
+            <button class="btn next" type="button">Next →</button>
+          </div>
+          <div class="carousel-track">
+            <article class="card">
+              <h3>Open &amp; lock</h3>
+              <p>
+                Launch, unlock with device auth, land in an empty inbox that stays
+                empty until someone you know appears.
+              </p>
+            </article>
+            <article class="card" hidden>
+              <h3>Invite a peer</h3>
+              <p>
+                Share a one-time link or scan nearby over BLE. No phonebook scrape.
+                No suggestion spam.
+              </p>
+            </article>
+            <article class="card" hidden>
+              <h3>Message &amp; vanish</h3>
+              <p>
+                Chat in plaintext on your screen only. Optional disappearing
+                windows. Leave no cloud diary.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq" data-js="accordion">
+        <h2>? help topics</h2>
+        <p class="lead">Straight answers. Expand when you need more.</p>
+
+        <article class="faq-item">
+          <div class="faq-item-header">
+            <h3>Is min free during waitlist?</h3>
+            <button type="button">+</button>
+          </div>
+          <div class="faq-item-content">
+            <p>Yes. Joining the waitlist is free. Pricing for later access will be announced before launch.</p>
+          </div>
+        </article>
+        <article class="faq-item">
+          <div class="faq-item-header">
+            <h3>Do you store my messages?</h3>
+            <button type="button">+</button>
+          </div>
+          <div class="faq-item-content">
+            <p>No plaintext on our side. Relays only see ciphertext when used; P2P and BLE stay on-device.</p>
+          </div>
+        </article>
+        <article class="faq-item">
+          <div class="faq-item-header">
+            <h3>Where is the source code?</h3>
+            <button type="button">+</button>
+          </div>
+          <div class="faq-item-content">
+            <p>On GitHub when the early-access build ships. The protocol notes will be published with the client.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="waitlist">
+        <div class="waitlist">
+          <div>
+            <h2>Seen enough?</h2>
+            <p class="lead">Join the waitlist. We’ll ping you when early access opens.</p>
+          </div>
+          <form class="form" action="#" method="post" data-js="waitlist-form">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+            <button class="btn btn-fill" type="submit">Join the waitlist →</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="logo" href="#top">min<span>.</span></a>
+      <nav class="nav">
+        <a href="#why">Product</a>
+        <a href="#protocol">Protocol</a>
+        <a href="#faq">FAQ</a>
+        <a href="#waitlist">Waitlist</a>
+      </nav>
+      <p>© 2026 MIN · PRIVATE BY DEFAULT · BUILT TO STAY SMALL</p>
+      <p>Диагностика: <strong data-js-status>проверяем подключение…</strong></p>
+    </footer>
+  </body>
+</html>
