@@ -49,6 +49,15 @@ input {
   color: inherit;
 }
 
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
 .header,
 main,
 .footer,
@@ -79,6 +88,14 @@ main,
 
 .btn:hover {
   opacity: 0.85;
+}
+
+.btn,
+.menu-button,
+.tab,
+.faq-item button,
+.modal-close {
+  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .lead {
@@ -145,7 +162,7 @@ main,
   cursor: pointer;
 }
 
-.header.is-open .nav {
+.nav.is-open {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -154,11 +171,11 @@ main,
   padding-bottom: 16px;
 }
 
-.header.is-open .nav a {
+.nav.is-open a {
   padding: 8px 0;
 }
 
-.header.is-open .nav a + a::before {
+.nav.is-open a + a::before {
   content: none;
   margin: 0;
 }
@@ -290,13 +307,17 @@ main,
 
 /* Tabs / panels */
 .tabs {
+  margin-bottom: 24px;
+}
+
+.tab-list {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 24px;
 }
 
-.tabs button {
+.tab {
   padding: 10px 14px;
   border: 1px solid var(--fg);
   background: transparent;
@@ -306,7 +327,7 @@ main,
   cursor: pointer;
 }
 
-.tabs .is-active {
+.tab.is-active {
   color: #000;
   background: var(--fg);
 }
@@ -317,6 +338,7 @@ main,
   gap: var(--gap);
   padding: 28px;
   border: 1px solid var(--fg);
+  transition: opacity 0.2s ease;
 }
 
 .panel p {
@@ -392,52 +414,49 @@ main,
   border-bottom: 1px dotted rgba(255, 255, 255, 0.35);
 }
 
-.faq-item-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  cursor: pointer;
-}
-
 .faq-item h3 {
   margin: 0;
   font-size: 16px;
 }
 
-.faq-item.is-open h3 {
-  color: var(--fg);
-}
-
 .faq-item button {
-  flex-shrink: 0;
-  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
   padding: 0;
   border: 0;
   background: transparent;
-  font-size: 18px;
-  line-height: 1;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
   cursor: pointer;
 }
 
-.faq-item p {
-  margin: 12px 0 0;
-  max-width: 62ch;
-  color: #c8c8c8;
+.faq-item button span {
+  flex-shrink: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.faq-item.is-open button {
+  color: var(--fg);
 }
 
 .faq-item-content {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.3s ease;
+  margin-top: 12px;
 }
 
-.faq-item.is-open .faq-item-content {
-  grid-template-rows: 1fr;
-}
-
-.faq-item-content > * {
-  overflow: hidden;
+.faq-item p {
+  margin: 0;
+  max-width: 62ch;
+  color: #c8c8c8;
 }
 
 /* Waitlist / form */
@@ -478,23 +497,118 @@ main,
   color: #666;
 }
 
-dialog {
-  background: transparent;
-  color: var(--fg);
-  border: none;
-  width: min(100% - 32px, 420px);
+.form .checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: #c8c8c8;
+  cursor: pointer;
 }
 
-dialog::backdrop {
+.form .checkbox input {
+  width: auto;
+  margin: 2px 0 0;
+  padding: 0;
+}
+
+.form-message {
+  margin: 16px 0 0;
+  padding: 12px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.form-message:empty {
+  display: none;
+}
+
+.form-message.is-error {
+  color: #ffb4b4;
+  background: rgba(142, 23, 23, 0.35);
+  border: 1px solid rgba(255, 180, 180, 0.45);
+}
+
+.form-message.is-success {
+  color: #9fdfb4;
+  background: rgba(21, 93, 57, 0.35);
+  border: 1px solid rgba(159, 223, 180, 0.45);
+}
+
+.modal {
+  position: relative;
+  width: min(100% - 32px, 420px);
+  margin: auto;
+  padding: 28px;
+  border: 1px solid var(--fg);
+  background: #050505;
+  color: var(--fg);
+}
+
+.modal::backdrop {
   background-color: var(--bg-dialog);
 }
 
-#waitlist-dialog-close {
+.modal p {
+  margin: 0 0 20px;
+  color: #c8c8c8;
+}
+
+.modal-sign {
+  margin: 0 0 20px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  border: 0;
   background: transparent;
   color: var(--fg);
-  border: none;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal .btn {
   width: 100%;
-  padding: 12px 16px;
+}
+
+.cookie {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(420px, calc(100% - 40px));
+  padding: 16px 18px;
+  border: 1px solid var(--fg);
+  background: #0a0a0a;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.cookie p {
+  margin: 0;
+  flex: 1 1 220px;
+  font-size: 12px;
+  color: #c8c8c8;
+}
+
+.cookie .btn {
+  flex-shrink: 0;
+  padding: 10px 16px;
 }
 
 .cabans-ride {
@@ -609,6 +723,10 @@ dialog[open] .cabans-ride {
     display: none;
   }
 
+  .header .nav.is-open {
+    display: flex;
+  }
+
   .menu-button {
     display: inline-flex;
     margin-left: auto;
@@ -638,6 +756,12 @@ dialog[open] .cabans-ride {
 
   .carousel-controls {
     flex-wrap: wrap;
+  }
+
+  .cookie {
+    right: 12px;
+    bottom: 12px;
+    width: calc(100% - 24px);
   }
 }
 

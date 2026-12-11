@@ -1,94 +1,84 @@
 "use strict";
- 
-const preparedComponents = document.querySelectorAll("[data-js]");
+
 const status = document.querySelector("[data-js-status]");
 
-console.log(`Подготовлено компонентов: ${preparedComponents.length}`);
-
 if (status) {
-  status.textContent = `JavaScript подключен, найдено компонентов: ${preparedComponents.length}`;
+  status.textContent = "JavaScript подключен";
   status.classList.add("status--ready");
-};
+}
 
-const faqItems = document.querySelectorAll("article.faq-item");
+// Меню
+function initMenu() {
+  const button = document.querySelector("[data-menu-toggle]");
+  const menu = document.querySelector("[data-menu]");
 
-faqItems.forEach((article) => {
-  article.addEventListener("click", (event) => {
-    if (!event.target.closest(".faq-item-header")) return;
+  if (!button || !menu) return;
 
-    const willOpen = !article.classList.contains("is-open");
+  const label = button.querySelector(".menu-toggle__label");
 
-    faqItems.forEach((item) => {
-      item.classList.remove("is-open");
-      item.querySelector("button").textContent = "+";
-    });
-
-    if (willOpen) {
-      article.classList.add("is-open");
-      article.querySelector("button").textContent = "−";
+  function closeMenu() {
+    menu.classList.remove("is-open");
+    document.body.classList.remove("menu-open");
+    button.setAttribute("aria-expanded", "false");
+    if (label) {
+      label.textContent = "Menu";
     }
-  });
-});
+  }
 
-// Карусель
+  button.addEventListener("click", () => {
+    const isOpen = menu.classList.toggle("is-open");
+    document.body.classList.toggle("menu-open", isOpen);
+    button.setAttribute("aria-expanded", String(isOpen));
 
-const cards = document.querySelectorAll("article.card");
-
-const carouselControlsText = document.querySelector(".carousel-controls p");
-const carouselControlsButtons = document.querySelectorAll(".carousel-controls .btn");
-
-
-let currentCardIndex = 0;
-
-function nextCard() {
-  cards[currentCardIndex].hidden = true;
-  currentCardIndex = (currentCardIndex + 1) % cards.length;
-  cards[currentCardIndex].hidden = false;
-  console.log(currentCardIndex);
-  carouselControlsText.textContent = `${(currentCardIndex + 1).toString().padStart(2, "0")} / ${cards.length.toString().padStart(2, "0")}`;
-};
-
-function prevCard() {
-  cards[currentCardIndex].hidden = true;
-  currentCardIndex = (currentCardIndex - 1 + cards.length) % cards.length;
-  cards[currentCardIndex].hidden = false;
-  console.log(currentCardIndex);
-  carouselControlsText.textContent = `${(currentCardIndex + 1).toString().padStart(2, "0")} / ${cards.length.toString().padStart(2, "0")}`;
-};
-
-carouselControlsButtons.forEach((control) => {
-  control.addEventListener("click", (event) => {
-    if (event.target.closest("button")) {
-      if (event.target.closest("button").classList.contains("next")) {
-        nextCard();
-      } else if (event.target.closest("button").classList.contains("prev")) {
-        prevCard();
+    if (label) {
+      if (isOpen) {
+        label.textContent = "Close";
+      } else {
+        label.textContent = "Menu";
       }
     }
   });
-});
 
+  menu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
 
-// Waitlist
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 760) {
+      closeMenu();
+    }
+  });
+}
 
-const form = document.querySelector("[data-js='waitlist-form']");
-const waitlistDialog = document.querySelector("[data-js='waitlist-dialog']");
+// Табы
+function initTabs() {
+  const tabsBlocks = document.querySelectorAll("[data-tabs]");
 
-const cabansRide = waitlistDialog.querySelector(".cabans-ride");
+  tabsBlocks.forEach((tabsBlock) => {
+    const tabs = tabsBlock.querySelectorAll("[data-tab]");
+    const panels = tabsBlock.querySelectorAll("[data-panel]");
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  if (cabansRide) {
-    cabansRide.style.animation = "none";
-    void cabansRide.offsetWidth;
-    cabansRide.style.animation = "";
-  }
-  waitlistDialog.showModal();
-});
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.tab;
 
-waitlistDialog.addEventListener("click", (event) => {
-  if (event.target.closest("button")) {
-    waitlistDialog.close();
-    form.reset();
-  }
-});
+        tabs.forEach((item) => {
+          const isActive = item === tab;
+          item.classList.toggle("is-active", isActive);
+          item.setAttribute("aria-selected", String(isActive));
+        });
+
+        panels.forEach((panel) => {
+          if (panel.dataset.panel === target) {
+            panel.hidden = false;
+          } else {
+            panel.hidden = true;
+          }
+        });
+      });
+    });
+  });
+}
+
+initMenu();
+initTabs();
