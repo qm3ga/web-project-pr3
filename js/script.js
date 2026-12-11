@@ -161,7 +161,113 @@ function initSlider() {
   });
 }
 
+// Модальное окно
+function initModal() {
+  const modal = document.querySelector("[data-modal]");
+  const openButtons = document.querySelectorAll("[data-modal-open]");
+  const closeButtons = document.querySelectorAll("[data-modal-close]");
+
+  if (!modal) return;
+
+  let lastFocusedElement = null;
+  const cabansRide = modal.querySelector(".cabans-ride");
+
+  function restartCabans() {
+    if (!cabansRide) return;
+    cabansRide.style.animation = "none";
+    void cabansRide.offsetWidth;
+    cabansRide.style.animation = "";
+  }
+
+  openButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      lastFocusedElement = button;
+      restartCabans();
+      modal.showModal();
+    });
+  });
+
+  function closeModal() {
+    modal.close();
+    if (lastFocusedElement) {
+      lastFocusedElement.focus();
+    }
+  }
+
+  closeButtons.forEach((button) => {
+    button.addEventListener("click", closeModal);
+  });
+
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      closeModal();
+    }
+  });
+}
+
+// Форма с проверкой полей
+function initForm() {
+  const form = document.querySelector("[data-form]");
+  const message = document.querySelector("[data-form-message]");
+  const modal = document.querySelector("[data-modal]");
+  const cabansRide = modal ? modal.querySelector(".cabans-ride") : null;
+
+  if (!form || !message) return;
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const name = form.elements.name.value.trim();
+    const email = form.elements.email.value.trim();
+    const hasAgreement = form.elements.agreement.checked;
+    const isEmailValid = email.includes("@") && email.includes(".");
+
+    message.classList.remove("is-error", "is-success");
+
+    if (!name || !email || !hasAgreement) {
+      message.textContent = "Заполните поля и подтвердите согласие.";
+      message.classList.add("is-error");
+      return;
+    }
+
+    if (!isEmailValid) {
+      message.textContent = "Проверьте формат email.";
+      message.classList.add("is-error");
+      return;
+    }
+
+    message.textContent = `${name}, форма заполнена успешно. Отправка на сервер не выполнялась.`;
+    message.classList.add("is-success");
+    form.reset();
+
+    // после успеха показываем модалку с благодарностью
+    if (modal) {
+      if (cabansRide) {
+        cabansRide.style.animation = "none";
+        void cabansRide.offsetWidth;
+        cabansRide.style.animation = "";
+      }
+      modal.showModal();
+    }
+  });
+}
+
+// Уведомление про cookies
+function initCookie() {
+  const notice = document.querySelector("[data-cookie]");
+  const button = document.querySelector("[data-cookie-accept]");
+
+  if (!notice || !button) return;
+
+  button.addEventListener("click", () => {
+    notice.hidden = true;
+  });
+}
+
 initMenu();
 initTabs();
 initAccordion();
 initSlider();
+initModal();
+initForm();
+initCookie();
