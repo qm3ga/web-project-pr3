@@ -38,8 +38,8 @@
 4. Save и дождитесь ссылки вида  
    `https://USERNAME.github.io/REPOSITORY/`
 
-**Ссылка на сайт:** _(добавьте после публикации)_  
-**Репозиторий:** _(добавьте после push)_
+**Ссылка на сайт:** https://qm3ga.github.io/web-project-pr3/  
+**Репозиторий:** https://github.com/qm3ga/web-project-pr3
 
 ## Структура
 
