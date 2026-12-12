@@ -20,7 +20,23 @@
         <span class="menu-toggle__label">Menu</span>
       </button>
       <nav class="nav" id="main-menu" data-menu aria-label="Main navigation">
-        <a href="#why">Product</a>
+        <div class="nav-item" data-dropdown>
+          <button
+            class="nav-dropdown-toggle"
+            type="button"
+            data-dropdown-toggle
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="product-menu"
+          >
+            Product <span class="nav-dropdown-caret" aria-hidden="true">▾</span>
+          </button>
+          <ul class="nav-dropdown" id="product-menu" data-dropdown-list hidden>
+            <li>
+              <a href="#why">Why min</a>
+            </li>
+          </ul>
+        </div>
         <a href="#protocol">Protocol</a>
         <a href="#flow">Flow</a>
         <a href="#faq">FAQ</a>

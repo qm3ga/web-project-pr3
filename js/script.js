@@ -15,11 +15,26 @@ function initMenu() {
   if (!button || !menu) return;
 
   const label = button.querySelector(".menu-toggle__label");
+  const dropdown = menu.querySelector("[data-dropdown]");
+  const dropdownToggle = menu.querySelector("[data-dropdown-toggle]");
+  const dropdownList = menu.querySelector("[data-dropdown-list]");
+
+  function setDropdownOpen(isOpen) {
+    if (!dropdownToggle || !dropdownList) return;
+    dropdownList.classList.toggle("is-open", isOpen);
+    dropdownList.hidden = !isOpen;
+    dropdownToggle.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  function closeDropdown() {
+    setDropdownOpen(false);
+  }
 
   function closeMenu() {
     menu.classList.remove("is-open");
     document.body.classList.remove("menu-open");
     button.setAttribute("aria-expanded", "false");
+    closeDropdown();
     if (label) {
       label.textContent = "Menu";
     }
@@ -30,6 +45,10 @@ function initMenu() {
     document.body.classList.toggle("menu-open", isOpen);
     button.setAttribute("aria-expanded", String(isOpen));
 
+    if (!isOpen) {
+      closeDropdown();
+    }
+
     if (label) {
       if (isOpen) {
         label.textContent = "Close";
@@ -39,6 +58,28 @@ function initMenu() {
     }
   });
 
+  if (dropdown && dropdownToggle && dropdownList) {
+    closeDropdown();
+
+    dropdownToggle.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      setDropdownOpen(dropdownList.hidden);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!dropdown.contains(event.target)) {
+        closeDropdown();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeDropdown();
+      }
+    });
+  }
+
   menu.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", closeMenu);
   });
@@ -46,6 +87,8 @@ function initMenu() {
   window.addEventListener("resize", () => {
     if (window.innerWidth > 760) {
       closeMenu();
+    } else {
+      closeDropdown();
     }
   });
 }

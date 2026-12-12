@@ -92,6 +92,7 @@ main,
 
 .btn,
 .menu-button,
+.nav-dropdown-toggle,
 .tab,
 .faq-item button,
 .modal-close {
@@ -135,21 +136,78 @@ main,
 .nav {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0;
   font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.nav a {
+.nav > a,
+.nav-dropdown-toggle {
   padding: 0 14px;
   opacity: 0.85;
 }
 
-.nav a + a::before {
+.nav > * + *::before {
   content: "/";
   margin-right: 14px;
   opacity: 0.35;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.nav-dropdown-caret {
+  font-size: 10px;
+  opacity: 0.55;
+  transition: transform 0.2s ease;
+}
+
+.nav-dropdown-toggle[aria-expanded="true"] .nav-dropdown-caret {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+.nav-dropdown-toggle:hover,
+.nav > a:hover,
+.nav-dropdown a:hover {
+  opacity: 1;
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 168px;
+  list-style: none;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  z-index: 30;
+}
+
+.nav-dropdown.is-open {
+  display: block;
+}
+
+.nav-dropdown a {
+  display: block;
+  padding: 12px 14px;
+  opacity: 0.85;
 }
 
 .menu-button {
@@ -165,19 +223,40 @@ main,
 .nav.is-open {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   gap: 12px;
   width: 100%;
   order: 3;
   padding-bottom: 16px;
 }
 
-.nav.is-open a {
-  padding: 8px 0;
-}
-
-.nav.is-open a + a::before {
+.nav.is-open > * + *::before {
   content: none;
   margin: 0;
+}
+
+.nav.is-open > a,
+.nav.is-open .nav-dropdown-toggle {
+  padding: 8px 0;
+  text-align: left;
+}
+
+.nav.is-open .nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.nav.is-open .nav-dropdown {
+  position: static;
+  min-width: 0;
+  margin-top: 4px;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+.nav.is-open .nav-dropdown a {
+  padding: 10px 14px;
 }
 
 /* Hero */
@@ -773,4 +852,15 @@ dialog[open] .cabans-ride {
   .actions .btn {
     width: 100%;
   }
+}
+
+
+body:has(dialog:modal) {
+  overflow: hidden;
+}
+
+/* Prevents scroll chaining from inside the modal to the background */
+dialog:modal,
+dialog::backdrop {
+  overscroll-behavior: contain;
 }
